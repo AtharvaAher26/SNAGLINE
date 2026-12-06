@@ -46,6 +46,8 @@ class DiagnosticMetrics:
         """Increment named counter by specified non-negative amount."""
         if not name:
             raise ValueError("counter name cannot be empty")
+        if isinstance(increment, bool) or not isinstance(increment, int):
+            raise ValueError("increment must be a non-negative integer")
         if not math.isfinite(increment) or increment < 0:
             raise ValueError("increment must be a non-negative finite number")
         self.counters[name] = self.counters.get(name, 0) + increment
